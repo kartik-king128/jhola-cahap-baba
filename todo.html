@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jhola Chapp Baba</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body{
+      margin:0;
+      font-family:"Comic Sans MS", cursive, sans-serif;
+      text-align:center;
+      overflow-x:hidden;
+      animation:bg 8s infinite alternate;
+      min-height:100vh;
+      padding:20px 12px 60px;
+    }
+
+    @keyframes bg{
+      0%{background:#ff4d4d}
+      20%{background:#ff00ff}
+      40%{background:#00ffd9}
+      60%{background:#00ff55}
+      80%{background:#ffaa00}
+      100%{background:#6a5cff}
+    }
+
+    h1{
+      font-size:clamp(36px, 6vw, 68px);
+      color:white;
+      text-shadow:0 0 20px black;
+      animation:float 3s infinite;
+      margin:10px 0 5px;
+    }
+
+    h2{
+      color:#fff;
+      text-shadow:0 0 10px rgba(0,0,0,0.5);
+      margin:0 0 15px;
+      font-size:clamp(18px, 2.5vw, 28px);
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-15px)}
+      100%{transform:translateY(0)}
+    }
+
+    .top-marquee{
+      background:rgba(0,0,0,0.75);
+      color:#fff;
+      border-radius:999px;
+      padding:10px 18px;
+      width:min(1000px, 95%);
+      margin:0 auto 20px;
+      overflow:hidden;
+      white-space:nowrap;
+      box-shadow:0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .top-marquee span{
+      display:inline-block;
+      padding-left:100%;
+      animation:marq 16s linear infinite;
+      font-weight:bold;
+    }
+
+    @keyframes marq{
+      0%{transform:translateX(0)}
+      100%{transform:translateX(-100%)}
+    }
+
+    .name-row{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-bottom:22px;
+    }
+
+    .grid{
+      max-width:1200px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:20px;
+      align-items:start;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.96);
+      padding:20px;
+      margin:0 auto;
+      width:100%;
+      border-radius:22px;
+      box-shadow:0 12px 28px rgba(0,0,0,0.35);
+      animation:wobble 7s infinite;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-50%;
+      background:linear-gradient(45deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform:rotate(15deg);
+      animation:shine 6s linear infinite;
+      pointer-events:none;
+    }
+
+    @keyframes shine{
+      0%{transform:translateX(-120%) rotate(15deg)}
+      100%{transform:translateX(120%) rotate(15deg)}
+    }
+
+    @keyframes wobble{
+      0%{transform:rotate(0)}
+      25%{transform:rotate(1deg)}
+      50%{transform:rotate(-1deg)}
+      75%{transform:rotate(1deg)}
+      100%{transform:rotate(0)}
+    }
+
+    h3{
+      margin-top:0;
+      font-size:24px;
+    }
+
+    p{ line-height:1.5; }
+
+    button{
+      padding:12px 20px;
+      border:none;
+      border-radius:28px;
+      background:black;
+      color:white;
+      cursor:pointer;
+      font-size:15px;
+      margin:8px 6px 0;
+      transition:0.25s ease;
+      box-shadow:0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    button:hover{
+      transform:scale(1.08) rotate(2deg);
+      background:red;
+    }
+
+    button:active{
+      transform:scale(0.96);
+    }
+
+    input{
+      width:100%;
+      padding:12px 14px;
+      border:2px solid #ccc;
+      border-radius:12px;
+      font-size:15px;
+      margin-top:10px;
+      outline:none;
+    }
+
+    input:focus{
+      border-color:#6a5cff;
+      box-shadow:0 0 0 4px rgba(106,92,255,0.15);
+    }
+
+    .gif{
+      width:100%;
+      max-width:220px;
+      border-radius:14px;
+      margin:10px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    #chatbox{
+      height:220px;
+      overflow:auto;
+      background:#f2f2f2;
+      padding:12px;
+      border-radius:14px;
+      margin-bottom:10px;
+      text-align:left;
+      box-shadow:inset 0 0 10px rgba(0,0,0,0.12);
+    }
+
+    .msg-user{
+      background:#d7ebff;
+      padding:8px 10px;
+      border-radius:12px;
+      margin:8px 0;
+    }
+
+    .msg-baba{
+      background:#fff2ca;
+      padding:8px 10px;
+      border-radius:12px;
+      margin:8px 0 12px;
+    }
+
+    .cursor{
+      position:fixed;
+      width:12px;
+      height:12px;
+      background:white;
+      border-radius:50%;
+      pointer-events:none;
+      z-index:9999;
+      box-shadow:0 0 16px white, 0 0 28px white;
+    }
+
+    .chappal{
+      position:fixed;
+      font-size:42px;
+      animation:fly 7s linear infinite;
+      z-index:30;
+      left:-100px;
+      top:18%;
+    }
+
+    .chappal2{
+      position:fixed;
+      font-size:36px;
+      animation:fly2 10s linear infinite;
+      z-index:30;
+      right:-100px;
+      top:70%;
+    }
+
+    @keyframes fly{
+      0%{transform:translateX(-100px) rotate(0deg)}
+      100%{transform:translateX(120vw) rotate(720deg)}
+    }
+
+    @keyframes fly2{
+      0%{transform:translateX(100px) rotate(0deg)}
+      100%{transform:translateX(-120vw) rotate(-720deg)}
+    }
+
+    .footer{
+      color:white;
+      font-size:18px;
+      margin:40px 10px 10px;
+      text-shadow:0 0 8px rgba(0,0,0,0.5);
+    }
+
+    .stat{
+      font-size:20px;
+      font-weight:bold;
+      margin:12px 0;
+    }
+
+    .progress-wrap{
+      width:100%;
+      background:#eee;
+      border-radius:999px;
+      overflow:hidden;
+      height:18px;
+      margin-top:12px;
+    }
+
+    .progress{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, #ff4d4d, #ffaa00, #00ff55, #00ffd9, #6a5cff);
+      transition:width 0.3s ease;
+    }
+
+    .small{
+      font-size:14px;
+      opacity:0.8;
+    }
+
+    #fortuneMeter{
+      font-size:28px;
+      margin-top:8px;
+    }
+
+    .toast{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background:#111;
+      color:#fff;
+      padding:14px 16px;
+      border-radius:14px;
+      box-shadow:0 14px 30px rgba(0,0,0,0.3);
+      z-index:99999;
+      max-width:320px;
+      text-align:left;
+      animation:slideIn 0.35s ease;
+    }
+
+    @keyframes slideIn{
+      from{transform:translateY(20px); opacity:0}
+      to{transform:translateY(0); opacity:1}
+    }
+
+    .mini-emoji{
+      position:fixed;
+      font-size:26px;
+      pointer-events:none;
+      z-index:999;
+      animation:popOut 1s ease forwards;
+    }
+
+    @keyframes popOut{
+      0%{transform:translateY(0) scale(0.8); opacity:1}
+      100%{transform:translateY(-70px) scale(1.6); opacity:0}
+    }
+
+    .fake-popup{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.72);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:999999;
+      padding:20px;
+    }
+
+    .fake-box{
+      width:min(500px, 100%);
+      background:#fff;
+      color:#111;
+      border-radius:20px;
+      padding:24px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .fake-box h3{ margin-top:0; }
+    .fake-box button{ background:#111; }
+
+    .list-fun{
+      text-align:left;
+      margin:0;
+      padding-left:18px;
+    }
+
+    .list-fun li{ margin:8px 0; }
+
+    .name-overlay{
+      position:fixed;
+      inset:0;
+      background:radial-gradient(circle at top, #2d0b4e 0%, #090909 70%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:1000000;
+      padding:20px;
+    }
+
+    .name-box{
+      width:min(520px, 100%);
+      background:rgba(255,255,255,0.97);
+      color:#111;
+      border-radius:28px;
+      padding:28px 24px;
+      box-shadow:0 24px 70px rgba(0,0,0,0.45);
+      text-align:center;
+      animation:popupBounce 0.5s ease;
+    }
+
+    @keyframes popupBounce{
+      0%{transform:scale(0.8); opacity:0}
+      100%{transform:scale(1); opacity:1}
+    }
+
+    .name-box h2{
+      color:#111;
+      text-shadow:none;
+      margin-bottom:8px;
+      font-size:clamp(24px, 4vw, 34px);
+    }
+
+    .name-box p{
+      font-size:16px;
+      margin:0 0 14px;
+    }
+
+    .name-box input{
+      margin-top:0;
+      margin-bottom:10px;
+      font-size:18px;
+      text-align:center;
+    }
+
+    .name-box .small-note{
+      font-size:13px;
+      opacity:0.7;
+      margin-top:10px;
+    }
+
+    @media (max-width:600px){
+      .card{ padding:16px; }
+      button{
+        width:100%;
+        margin-left:0;
+        margin-right:0;
+      }
+      .gif{
+        max-width:100%;
+        margin:8px 0;
+      }
+      .name-box{
+        padding:22px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="nameOverlay" class="name-overlay">
+    <div class="name-box">
+      <h2>😈 Sale name dal, Baba ne bola hai</h2>
+      <p>Naam likh, tabhi Baba ki website khulegi.</p>
+      <input id="nameInput" type="text" placeholder="Yahan apna naam likh..." maxlength="25" />
+      <button onclick="saveName()">Baba Website Start Karo</button>
+      <button onclick="useDefaultName()">Naam nahi batana, Papu hi theek hai</button>
+      <div class="small-note">Overlay khud se nahi hatega. Button dabane ke baad hi khulega 😎</div>
+    </div>
+  </div>
+
+  <audio id="soundClick" src="https://www.myinstants.com/media/sounds/vine-boom.mp3"></audio>
+  <audio id="soundRoast" src="https://www.myinstants.com/media/sounds/bruh.mp3"></audio>
+  <audio id="soundFact" src="https://www.myinstants.com/media/sounds/windows-error.mp3"></audio>
+  <audio id="soundExplosion" src="https://www.myinstants.com/media/sounds/explosion.mp3"></audio>
+  <audio id="soundBaba" src="https://www.myinstants.com/media/sounds/anime-wow-sound-effect.mp3"></audio>
+
+  <div class="top-marquee">
+    <span id="marqueeText">⚠️ Breaking News: Jhola Chapp Baba ki duniya me swagat hai 🤪</span>
+  </div>
+
+  <h1>🧙‍♂️ Jhola Chapp Baba</h1>
+  <h2 id="welcomeText">Official Backchodi Website</h2>
+
+  <div class="name-row">
+    <button onclick="changeName()">Naam Badlo</button>
+    <button onclick="openNameOverlay()">Naam Edit Karo</button>
+    <button onclick="resetName()">Naam Reset Karo</button>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>🔮 Baba Future Machine</h3>
+      <p id="prediction">Button dabao aur bhavishya dekho</p>
+      <button onclick="predict()">Future Batao Baba</button>
+      <div id="fortuneMeter">🍀 0%</div>
+    </div>
+
+    <div class="card">
+      <h3>🔥 Roast Generator</h3>
+      <p id="roast">Button dabao aur roast suno</p>
+      <button onclick="roast()">Roast Karo</button>
+    </div>
+
+    <div class="card">
+      <h3>🤯 Useless Fact Machine</h3>
+      <p id="fact">Button dabao aur dimaag hilao</p>
+      <button onclick="fact()">Fact Do</button>
+    </div>
+
+    <div class="card">
+      <h3>🤖 AI Baba Chat</h3>
+      <div id="chatbox"></div>
+      <input id="userInput" placeholder="Baba se sawal pucho" />
+      <button onclick="chat()">Baba ko bhejo</button>
+      <button onclick="clearChat()">Chat saaf karo</button>
+    </div>
+
+    <div class="card">
+      <h3>🤪 Baba Backchodi Test</h3>
+      <p id="question">Button dabao aur ajeeb sawal pao</p>
+      <button onclick="question()">Random Sawal</button>
+    </div>
+
+    <div class="card">
+      <h3>💥 Exploding Button</h3>
+      <button onclick="explode(this)">MAT DABANA</button>
+    </div>
+
+    <div class="card">
+      <h3>🎰 Baba Lottery Machine</h3>
+      <p id="lotteryText">Aaj kya jeetoge? Tap karo aur dekho.</p>
+      <button onclick="lottery()">Lottery Khelo</button>
+    </div>
+
+    <div class="card">
+      <h3>🧠 IQ Damage Meter</h3>
+      <p class="small">Yeh machine batayegi aaj tumhara dimaag kitna hil chuka hai.</p>
+      <div class="stat" id="iqText">Damage Level: 0%</div>
+      <div class="progress-wrap">
+        <div class="progress" id="iqBar"></div>
+      </div>
+      <button onclick="damageMeter()">Check Damage</button>
+    </div>
+
+    <div class="card">
+      <h3>📛 Baba Mood Detector</h3>
+      <p id="moodText">Aaj tum kis category ke insaan ho?</p>
+      <button onclick="moodCheck()">Mood Check</button>
+    </div>
+
+    <div class="card">
+      <h3>🐒 Dancing Meme Zone</h3>
+      <img class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="meme gif 1">
+      <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="meme gif 2">
+    </div>
+
+    <div class="card">
+      <h3>💻 Fake Hacker Scan</h3>
+      <p id="hackText">System abhi safe hai... shayad 👀</p>
+      <div class="progress-wrap">
+        <div class="progress" id="hackBar"></div>
+      </div>
+      <button onclick="hackScan()">Scan Chalao</button>
+    </div>
+
+    <div class="card">
+      <h3>🐐 Baba Wisdom</h3>
+      <ul class="list-fun">
+        <li>Agar dost momo share nahi karta, woh dost nahi hota. 🥟</li>
+        <li>Homework kal bhi ho sakta hai. 😴</li>
+        <li>Agar phone 1% pe hai to panic zaroori hai. 📱</li>
+        <li>WiFi slow ho to insaan spiritual ho jata hai. 📶</li>
+        <li>Jo banda "bas 5 minute aur" bolta hai, uspar bharosa mat karo. ⏳</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🚨 Emergency Excuse Generator</h3>
+      <p id="excuseText">Aaj ka excuse abhi generate nahi hua hai.</p>
+      <button onclick="excuse()">Excuse Do Baba</button>
+    </div>
+
+  </div>
+
+  <div class="footer" id="footerText">
+    Made with pure backchodi 🤪
+  </div>
+
+  <div class="chappal">👣</div>
+  <div class="chappal2">🩴</div>
+
+  <div class="fake-popup" id="fakePopup">
+    <div class="fake-box">
+      <h3>🚨 System Alert</h3>
+      <p id="popupMessage">Backchodi overload detected.</p>
+      <button onclick="closePopup()">Theek Hai Baba</button>
+    </div>
+  </div>
+
+  <script>
+    let visitorName = "";
+    let scanTimer = null;
+
+    function escapeHtml(text){
+      const div = document.createElement("div");
+      div.innerText = text;
+      return div.innerHTML;
+    }
+
+    function setVisitorName(name){
+      visitorName = (name || "").trim();
+      if(!visitorName) visitorName = "Papu";
+
+      localStorage.setItem("jholaVisitorName", visitorName);
+
+      document.title = "Jhola Chapp Baba - " + visitorName;
+      document.getElementById("welcomeText").innerText = "Official Backchodi Website of " + visitorName;
+      document.getElementById("footerText").innerText = "Made with pure backchodi for " + visitorName + " 🤪";
+      document.getElementById("marqueeText").innerText =
+        "⚠️ Breaking News: " + visitorName + " officially Jhola Chapp Baba universe me enter kar chuka hai 🤪 | Chai bina decision lena mana hai ☕ | WiFi slow hone par shanti banaye rakhein 📶";
+    }
+
+    function hideNameOverlay(){
+      document.getElementById("nameOverlay").style.display = "none";
+    }
+
+    function openNameOverlay(){
+      document.getElementById("nameOverlay").style.display = "flex";
+      document.getElementById("nameInput").value = visitorName || "";
+      setTimeout(() => {
+        document.getElementById("nameInput").focus();
+        document.getElementById("nameInput").select();
+      }, 100);
+    }
+
+    function saveName(){
+      const input = document.getElementById("nameInput");
+      const name = input.value.trim();
+
+      if(!name){
+        showToast("Naam daal bhai, khaali hawa mat bhej 😑");
+        input.focus();
+        return;
+      }
+
+      setVisitorName(name);
+      hideNameOverlay();
+      clearChat(false);
+      welcomeChat();
+      showToast("😎 Swagat hai " + visitorName);
+    }
+
+    function useDefaultName(){
+      document.getElementById("nameInput").value = "Papu";
+      saveName();
+    }
+
+    function checkSavedName(){
+      const savedName = localStorage.getItem("jholaVisitorName");
+
+      if(savedName && savedName.trim()){
+        setVisitorName(savedName);
+        document.getElementById("nameInput").value = savedName;
+      } else {
+        document.getElementById("nameInput").value = "";
+      }
+
+      openNameOverlay();
+    }
+
+    function changeName(){
+      openNameOverlay();
+    }
+
+    function resetName(){
+      localStorage.removeItem("jholaVisitorName");
+      visitorName = "";
+      document.getElementById("nameInput").value = "";
+      openNameOverlay();
+      showToast("♻️ Naam reset ho gaya. Ab naya naam likh.");
+    }
+
+    function play(id){
+      const audio = document.getElementById(id);
+      if(audio){
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+      }
+    }
+
+    function randomItem(arr){
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function showToast(msg){
+      const t = document.createElement("div");
+      t.className = "toast";
+      t.innerHTML = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2600);
+    }
+
+    function emojiBurst(emoji="✨", count=12){
+      for(let i=0;i<count;i++){
+        const e = document.createElement("div");
+        e.className = "mini-emoji";
+        e.innerText = emoji;
+        e.style.left = Math.random() * window.innerWidth + "px";
+        e.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(e);
+        setTimeout(() => e.remove(), 1000);
+      }
+    }
+
+    function getPredictions(){
+      return [
+        "Aaj " + visitorName + " bina reason 4 baar fridge kholega 🍕",
+        "Aaj " + visitorName + " kisi group me good morning bhej ke regret karega 🌞",
+        "Aaj " + visitorName + " ko free chai mil sakti hai ☕",
+        "Aaj wifi " + visitorName + " ko emotional damage dega 📶",
+        visitorName + " future me motivational baba ban sakta hai 🧙‍♂️",
+        "Aaj " + visitorName + " 3 ghante reel scroll karega 📱",
+        "Aaj " + visitorName + " ek kaam shuru karke 8 aur khol dega 💻",
+        "Aaj " + visitorName + " diet shuru karega... kal se 🌮",
+        "Aaj " + visitorName + " kisi ka status 17 baar check karega 👀",
+        "Aaj " + visitorName + " YouTube pe 5 min video dekh ke 2 ghante uda dega 🎥",
+        "Aaj " + visitorName + " soch lega ki life set karni hai... aur fir so jayega 😴",
+        "Aaj " + visitorName + " ka dimag random overthinking mode me chala jayega 🧠"
+      ];
+    }
+
+    function getRoasts(){
+      return [
+        visitorName + " ek baar calculator se 2+2 check kar raha tha 🤣",
+        visitorName + " sochta hai WiFi hawa se aata hai 🌬",
+        visitorName + " ka favourite exercise: fridge tak chalna 🍕",
+        visitorName + " ne ek baar phone ko TV remote samajh liya 📺",
+        visitorName + " Google se puchta hai life ka meaning kya hai 🤣",
+        visitorName + " ka password itna weak hai ki billi bhi login kar le 🔐",
+        visitorName + " motivational reel dekh ke 2 minute me phir so jata hai 😴",
+        visitorName + " ka logic: kal se pakka start karunga 🤡",
+        visitorName + " meeting me serious face bana ke andar se samosa sochta hai 🌮",
+        visitorName + " ka confidence 4G jaisa hai, kaam 2G jaisa 📶",
+        visitorName + " 11 tabs khol ke ek bhi kaam complete nahi karta 💻",
+        visitorName + " screen time dekh ke bhi bolta hai 'main phone use hi nahi karta' 📱"
+      ];
+    }
+
+    function getFacts(){
+      return [
+        "Octopus ke 3 hearts hote hain 🐙",
+        "Honey kabhi kharab nahi hota 🍯",
+        "Sharks trees se bhi purane hain 🦈",
+        visitorName + " ek baar RAM download karne ki koshish kar raha tha 💻",
+        "Phone 1% pe ho to insaan scientist ban jata hai 📱",
+        "Free WiFi dekhte hi insaan ka dil khush ho jata hai 😂",
+        "Tomato fruit hai, par sabzi jaisa treat hota hai 🍅",
+        "Mummy ka 'baad me baat karungi' duniya ka sabse dangerous sentence hai 😨",
+        "Zyada log password bhoolne ke baad hi security ko importance dete hain 🔐",
+        "Ek average insaan roj kai baar bina reason phone unlock karta hai 📲"
+      ];
+    }
+
+    function getQuestions(){
+      return [
+        "Agar " + visitorName + " ko 1 crore mil jaye to pehla kaam kya hoga? 💰",
+        "Agar " + visitorName + " ka phone 1% pe ho to kya karega? 📱",
+        "Agar " + visitorName + " PM ban jaye to first rule kya hoga? 🇮🇳",
+        "Agar alien " + visitorName + " se chai maange to kya karega? 👽☕",
+        "Agar " + visitorName + " ko free samosa mile to kitne khayega? 🌮",
+        "Agar " + visitorName + " invisible ho jaye to pehle kaha jayega? 👀",
+        "Agar " + visitorName + " time travel kar sake to kaha jayega? ⏳",
+        "Agar " + visitorName + " ko exam hall me kuch yaad na aaye to expression kaisa hoga? 📚",
+        "Agar " + visitorName + " ka crush achanak hi hello bol de to heartbeat kitni badhegi? ❤️",
+        "Agar " + visitorName + " ko ek din ke liye duniya ka remote mil jaye to pehla button kya dabayega? 🎮",
+        "Agar " + visitorName + " ko boss bole smile karo aur kaam bhi karo to kya reaction hoga? 😭",
+        "Agar " + visitorName + " ki life pe movie bane to title kya hoga? 🎬",
+        "Agar " + visitorName + " ko ek hi khana lifetime ke liye choose karna ho to kya lega? 🍕",
+        "Agar " + visitorName + " ek din bina internet ke fas jaye to survive karega ya drama? 📵",
+        "Agar " + visitorName + " ka dimaag notification ki tarah pop-up dene lage to pehla message kya hoga? 🧠"
+      ];
+    }
+
+    function getMoods(){
+      return [
+        "Aaj " + visitorName + " thoda tired but dramatic mode me hai 😵",
+        "Aaj " + visitorName + " full hero mode me hai 🎬",
+        "Aaj " + visitorName + " samosa-powered lag raha hai 🌮",
+        "Aaj " + visitorName + " online hai but mentally offline 💻",
+        "Aaj " + visitorName + " premium lazy mode me hai 😴",
+        "Aaj " + visitorName + " ke andar thoda villain jag gaya hai 😈",
+        "Aaj " + visitorName + " ka mood: kaam kam, nautanki zyada 🤪",
+        "Aaj " + visitorName + " bas chai aur silence deserve karta hai ☕"
+      ];
+    }
+
+    function getLotteryWins(){
+      return [
+        visitorName + " ne 1 plate samosa jeeta hai 🌮",
+        visitorName + " ko free chai coupon mila hai ☕",
+        visitorName + " ko fake confidence boost milta hai 😎",
+        visitorName + " ko WiFi password mila... par wrong nikla 📶",
+        visitorName + " ko aaj ka jackpot mila: kuch bhi kaam na karne ka mann 🛌",
+        visitorName + " ne jeeta hai: mummy se daant postpone coupon 😌",
+        visitorName + " ko bonus me mila hai: 3 ghante ka आलस pass 😴"
+      ];
+    }
+
+    function getExcuses(){
+      return [
+        visitorName + " ke network me issue tha, message hi nahi gaya 📶",
+        visitorName + " ka laptop hang ho gaya tha 💻",
+        visitorName + " ko mummy ne achanak kaam de diya tha 🧹",
+        visitorName + " ke area me current chala gaya tha ⚡",
+        visitorName + " research kar raha tha, isliye late ho gaya 🔍",
+        visitorName + " perfect karna chahta tha, isliye time lag gaya 🤓",
+        visitorName + " mentally present nahi tha isliye reply late hua 🧠",
+        visitorName + " chai break me itna kho gaya ki time nikal gaya ☕"
+      ];
+    }
+
+    const popupMsgs = [
+      "Warning: Backchodi level dangerously high ho chuka hai 🤪",
+      "System ne detect kiya hai ki tum kaam se bach rahe ho 👀",
+      "Baba bol rahe hain chai break mandatory hai ☕",
+      "Aaj tumhare aas paas suspicious samosa energy mili hai 🌮",
+      "Emergency: Overthinking ka engine overheat ho raha hai 🧠"
+    ];
+
+    function getReplies(){
+      return [
+        "Baba kehta hai: " + visitorName + ", tension mat lo, chai piyo ☕",
+        "Baba kehta hai: " + visitorName + ", aaj kaam kam aur chill zyada karo 😌",
+        "Baba kehta hai: " + visitorName + ", treat deni chahiye 🍕",
+        "Baba kehta hai: " + visitorName + ", phone charge pe laga do 📱",
+        "Baba kehta hai: " + visitorName + ", life me sab temporary hai, WiFi bhi 📶",
+        "Baba kehta hai: " + visitorName + ", overthinking band karo aur paani piyo 🚰",
+        "Baba kehta hai: " + visitorName + ", jo hoga dekha jayega, pehle snacks lao 🍿",
+        "Baba kehta hai: " + visitorName + ", dramatic hone se pehle ek deep breath lo 😎"
+      ];
+    }
+
+    function getSmartKeywords(){
+      return {
+        "love":"Baba kehta hai: " + visitorName + ", pyaar me dimag kam aur patience zyada chahiye ❤️",
+        "gf":"Baba kehta hai: " + visitorName + ", reply late aaye to panic mat karo 😭",
+        "bf":"Baba kehta hai: " + visitorName + ", trust aur snacks dono zaroori hain 🍫",
+        "breakup":"Baba kehta hai: " + visitorName + ", dard temporary hai, reels permanent hain 📱",
+        "job":"Baba kehta hai: " + visitorName + ", job me stress mat lo, weekend ka plan banao 🎉",
+        "money":"Baba kehta hai: " + visitorName + ", paisa bachao, sab jagah uda mat do 💸",
+        "wifi":"Baba kehta hai: " + visitorName + ", router ko restart karo aur dua karo 📶",
+        "chai":"Baba kehta hai: " + visitorName + ", chai har problem ka half solution hai ☕",
+        "sleep":"Baba kehta hai: " + visitorName + ", neend puri karo warna system hang ho jayega 😴",
+        "exam":"Baba kehta hai: " + visitorName + ", padh lo warna Baba bhi nahi bacha paayega 📚",
+        "mummy":"Baba kehta hai: " + visitorName + ", mummy hamesha sahi hoti hain 🙏",
+        "friend":"Baba kehta hai: " + visitorName + ", jo dost khane me share kare wahi asli dost hai 🥟",
+        "samosa":"Baba kehta hai: " + visitorName + ", samosa mana karna paap ke equal hai 🌮",
+        "crush":"Baba kehta hai: " + visitorName + ", crush ko dekh ke hawa tight hona normal hai 😶",
+        "sad":"Baba kehta hai: " + visitorName + ", udaas mat ho, kuch mast kha lo 🍕",
+        "boss":"Baba kehta hai: " + visitorName + ", boss ko smile do, andar se jo marzi socho 😌"
+      };
+    }
+
+    function welcomeChat(){
+      const chatbox = document.getElementById("chatbox");
+      chatbox.innerHTML = `
+        <div class="msg-baba"><b>Baba:</b> Swagat hai ${escapeHtml(visitorName)} beta, sawal pucho aur confusion badhao 🤪</div>
+      `;
+    }
+
+    function predict(){
+      play("soundClick");
+      document.getElementById("prediction").innerText = randomItem(getPredictions());
+      document.getElementById("fortuneMeter").innerText = "🍀 " + Math.floor(Math.random() * 101) + "%";
+      emojiBurst("🔮", 10);
+    }
+
+    function roast(){
+      play("soundRoast");
+      document.getElementById("roast").innerText = randomItem(getRoasts());
+      emojiBurst("🤣", 10);
+    }
+
+    function fact(){
+      play("soundFact");
+      document.getElementById("fact").innerText = randomItem(getFacts());
+      emojiBurst("🧠", 8);
+    }
+
+    function question(){
+      play("soundClick");
+      document.getElementById("question").innerText = randomItem(getQuestions());
+      emojiBurst("❓", 8);
+    }
+
+    function lottery(){
+      play("soundClick");
+      document.getElementById("lotteryText").innerText = "Baba Lottery Result: " + randomItem(getLotteryWins());
+      emojiBurst("🎉", 12);
+    }
+
+    function moodCheck(){
+      play("soundBaba");
+      document.getElementById("moodText").innerText = randomItem(getMoods());
+      emojiBurst("😵", 8);
+    }
+
+    function excuse(){
+      play("soundClick");
+      document.getElementById("excuseText").innerText = randomItem(getExcuses());
+      emojiBurst("📝", 8);
+    }
+
+    function damageMeter(){
+      play("soundFact");
+      const damage = Math.floor(Math.random() * 101);
+      document.getElementById("iqText").innerText = "Damage Level: " + damage + "%";
+      document.getElementById("iqBar").style.width = damage + "%";
+
+      if(damage > 75){
+        showToast("💀 Alert: Dimaag dangerously hil chuka hai.");
+      } else if(damage > 40){
+        showToast("🤡 Medium confusion detect hua.");
+      } else {
+        showToast("😌 Stable ho... filhaal.");
+      }
+    }
+
+    function hackScan(){
+      play("soundExplosion");
+      const bar = document.getElementById("hackBar");
+      const text = document.getElementById("hackText");
+      let w = 0;
+
+      if(scanTimer) clearInterval(scanTimer);
+
+      text.innerText = "Scanning... suspicious stupidity found 👀";
+      bar.style.width = "0%";
+
+      scanTimer = setInterval(() => {
+        w += Math.floor(Math.random() * 18) + 6;
+
+        if(w >= 100){
+          w = 100;
+          clearInterval(scanTimer);
+          scanTimer = null;
+
+          const results = [
+            "Scan Complete: 2 samose, 4 excuses aur 1 lazy soul detected 🌮",
+            "Scan Complete: WiFi victim found 📶",
+            "Scan Complete: backchodi overload confirmed 🤪",
+            "Scan Complete: kaam pending but confidence full mila 😎",
+            "Scan Complete: brain me too many tabs open 🧠"
+          ];
+
+          text.innerText = randomItem(results);
+          showToast("✅ Fake scan successfully complete.");
+          emojiBurst("💻", 10);
+        }
+
+        bar.style.width = w + "%";
+      }, 220);
+    }
+
+    function clearChat(showMsg = true){
+      document.getElementById("chatbox").innerHTML = "";
+      if(showMsg){
+        showToast("🧹 Chat saaf ho gayi.");
+      }
+    }
+
+    function chat(){
+      play("soundBaba");
+
+      const inputEl = document.getElementById("userInput");
+      const chatbox = document.getElementById("chatbox");
+      const input = inputEl.value.trim();
+
+      if(!input){
+        showToast("Oye " + visitorName + ", kuch likh ke bhej 😒");
+        return;
+      }
+
+      const lower = input.toLowerCase();
+      const smartKeywords = getSmartKeywords();
+      let reply = "";
+
+      for(const key in smartKeywords){
+        if(lower.includes(key)){
+          reply = smartKeywords[key];
+          break;
+        }
+      }
+
+      if(!reply){
+        reply = randomItem(getReplies());
+      }
+
+      chatbox.innerHTML += `
+        <div class="msg-user"><b>${escapeHtml(visitorName)}:</b> ${escapeHtml(input)}</div>
+        <div class="msg-baba"><b>Baba:</b> ${escapeHtml(reply)}</div>
+      `;
+
+      chatbox.scrollTop = chatbox.scrollHeight;
+      inputEl.value = "";
+
+      if(Math.random() > 0.72){
+        setTimeout(() => {
+          chatbox.innerHTML += `
+            <div class="msg-baba"><b>Baba Bonus:</b> ${escapeHtml(randomItem(getReplies()))}</div>
+          `;
+          chatbox.scrollTop = chatbox.scrollHeight;
+        }, 700);
+      }
+    }
+
+    function explode(btn){
+      play("soundExplosion");
+      btn.innerText = "💥 BOOM 💥";
+      btn.style.background = "orange";
+
+      for(let i=0;i<25;i++){
+        const p = document.createElement("div");
+        p.style.position = "fixed";
+        p.style.left = Math.random() * window.innerWidth + "px";
+        p.style.top = Math.random() * window.innerHeight + "px";
+        p.style.fontSize = "28px";
+        p.style.zIndex = "9999";
+        p.innerText = "💥";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1000);
+      }
+
+      showToast("💣 Tumne mana hone ke baad bhi button daba diya.");
+    }
+
+    function randomPopup(){
+      document.getElementById("popupMessage").innerText = randomItem(popupMsgs);
+      document.getElementById("fakePopup").style.display = "flex";
+    }
+
+    function closePopup(){
+      document.getElementById("fakePopup").style.display = "none";
+    }
+
+    document.addEventListener("mousemove", function(e){
+      const c = document.createElement("div");
+      c.className = "cursor";
+      c.style.left = e.pageX + "px";
+      c.style.top = e.pageY + "px";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 250);
+    });
+
+    document.getElementById("userInput").addEventListener("keydown", function(e){
+      if(e.key === "Enter"){
+        chat();
+      }
+    });
+
+    document.getElementById("nameInput").addEventListener("keydown", function(e){
+      if(e.key === "Enter"){
+        saveName();
+      }
+    });
+
+    setInterval(() => {
+      const overlayVisible = document.getElementById("nameOverlay").style.display === "flex";
+      if(!overlayVisible && Math.random() > 0.55){
+        showToast(randomItem(popupMsgs));
+      }
+    }, 22000);
+
+    setInterval(() => {
+      const overlayVisible = document.getElementById("nameOverlay").style.display === "flex";
+      if(!overlayVisible && Math.random() > 0.7){
+        randomPopup();
+      }
+    }, 35000);
+
+    window.onload = function(){
+      checkSavedName();
+    };
+  </script>
+</body>
+</html>
